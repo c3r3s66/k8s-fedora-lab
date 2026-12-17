@@ -106,7 +106,36 @@ ansible-playbook -i inventory.ini playbook.yml
 
 ## ✅ Cluster Verification
 
-### 1. Check Node Readiness
+
+### Step 1: Verify Libvirt Network (`k8s_net`)
+
+Confirm that the `k8s_net` virtual network is active and set to autostart before provisioning or restarting VMs:
+
+```bash
+virsh --connect qemu:///system net-info k8s_net
+```
+
+**Expected Output:**
+
+```text
+Name:           k8s_net
+UUID:           438feeaf-f36f-4c9a-a35e-2a1402222358
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr1
+```
+
+If `Active` is `no`, start it and enable autostart before running Terraform:
+
+```bash
+virsh --connect qemu:///system net-start k8s_net
+virsh --connect qemu:///system net-autostart k8s_net
+```
+
+---
+
+### 2. Check Node Readiness
 
 SSH into the master node and verify all 3 nodes are in the `Ready` state:
 
@@ -127,7 +156,7 @@ k8s-worker-2   Ready    <none>          27m   v1.30.14   192.168.150.12   <none>
 
 ---
 
-### 2. Verify Pod Health
+### 3. Verify Pod Health
 
 Check that all control plane and CNI pods are running cleanly across all namespaces:
 
@@ -157,7 +186,7 @@ kube-system    kube-scheduler-k8s-master            1/1     Running   0         
 
 ---
 
-### 3. Test DNS & Connectivity
+### 4. Test DNS & Connectivity
 
 Run a temporary test pod to ensure internal DNS and pod-to-pod networking are operational:
 
