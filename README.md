@@ -147,11 +147,10 @@ ssh fedora@192.168.150.10 "kubectl get nodes -o wide"
 **Expected Output:**
 
 ```text
-NAME           STATUS   ROLES           AGE   VERSION    INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                          KERNEL-VERSION            CONTAINER-RUNTIME
-k8s-master     Ready    control-plane   31m   v1.30.14   192.168.150.10   <none>        Fedora Linux 44 (Cloud Edition)   6.19.10-300.fc44.x86_64   containerd://2.3.3
-k8s-worker-1   Ready    <none>          30m   v1.30.14   192.168.150.11   <none>        Fedora Linux 44 (Cloud Edition)   6.19.10-300.fc44.x86_64   containerd://2.3.3
-k8s-worker-2   Ready    <none>          27m   v1.30.14   192.168.150.12   <none>        Fedora Linux 44 (Cloud Edition)   6.19.10-300.fc44.x86_64   containerd://2.3.3
-
+NAME           STATUS   ROLES           AGE   VERSION    INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                          KERNEL-VERSION          CONTAINER-RUNTIME
+k8s-master     Ready    control-plane   62d   v1.30.14   192.168.150.10   <none>        Fedora Linux 44 (Cloud Edition)   7.3.9-200.fc44.x86_64   containerd://2.4.3
+k8s-worker-1   Ready    <none>          62d   v1.30.14   192.168.150.11   <none>        Fedora Linux 44 (Cloud Edition)   7.3.9-200.fc44.x86_64   containerd://2.4.3
+k8s-worker-2   Ready    <none>          62d   v1.30.14   192.168.150.12   <none>        Fedora Linux 44 (Cloud Edition)   7.3.9-200.fc44.x86_64   containerd://2.4.3
 ```
 
 ---
